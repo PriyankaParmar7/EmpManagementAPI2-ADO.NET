@@ -1,4 +1,4 @@
-﻿using EmpManagementAPI2.DTOs.Department;
+using EmpManagementAPI2.DTOs.Department;
 using EmpManagementAPI2.DTOs.Team;
 using EmpManagementAPI2.Interfaces;
 using Microsoft.Data.SqlClient;
@@ -233,5 +233,25 @@ public class DepartmentRepository : IDepartmentRepository
         }
 
         return employees;
+    }
+
+    // DELETE DEPARTMENT
+    public async Task<bool> DeleteDepartmentAsync(int id)
+    {
+        using SqlConnection connection = _connectionFactory.CreateConnection();
+
+        await connection.OpenAsync();
+
+        using SqlCommand command = new SqlCommand(
+            "DeleteDepartment",
+            connection);
+
+        command.CommandType = CommandType.StoredProcedure;
+
+        command.Parameters.AddWithValue("@Id", id);
+
+        object? result = await command.ExecuteScalarAsync();
+
+        return Convert.ToInt32(result) == 1;
     }
 }

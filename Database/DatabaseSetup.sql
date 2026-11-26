@@ -655,6 +655,53 @@ BEGIN
     ORDER BY e.Id;
 END
 GO
+
+-- 7. Delete Department
+CREATE OR ALTER PROCEDURE DeleteDepartment
+    @Id INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF NOT EXISTS
+    (
+        SELECT 1
+        FROM Departments
+        WHERE Id = @Id
+    )
+    BEGIN
+        SELECT 0 AS Result;
+        RETURN;
+    END;
+
+    IF EXISTS
+    (
+        SELECT 1
+        FROM Teams
+        WHERE DepartmentId = @Id
+    )
+    BEGIN
+        SELECT 0 AS Result;
+        RETURN;
+    END;
+
+    IF EXISTS
+    (
+        SELECT 1
+        FROM Employees
+        WHERE DepartmentId = @Id
+    )
+    BEGIN
+        SELECT 0 AS Result;
+        RETURN;
+    END;
+
+    DELETE FROM Departments
+    WHERE Id = @Id;
+
+    SELECT 1 AS Result;
+END;
+GO
 GO
 
 /* ===== Designation.sql ===== */
@@ -1862,6 +1909,8 @@ BEGIN
     END CATCH;
 END;
 GO
+
+
 
 
 

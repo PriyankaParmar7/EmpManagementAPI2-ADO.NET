@@ -1,4 +1,4 @@
-﻿using EmpManagementAPI2.DTOs.Department;
+using EmpManagementAPI2.DTOs.Department;
 using EmpManagementAPI2.DTOs.Team;
 
 namespace EmpManagementAPI2.Interfaces;
@@ -20,4 +20,6 @@ public interface IDepartmentService
 
     Task<List<DepartmentEmployeeDto>> GetEmployeesByDepartmentAsync(
     int departmentId);
+
+    Task<bool> DeleteDepartmentAsync(int id);
 }

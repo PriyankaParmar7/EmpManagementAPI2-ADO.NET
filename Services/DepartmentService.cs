@@ -1,4 +1,4 @@
-﻿using EmpManagementAPI2.DTOs.Department;
+using EmpManagementAPI2.DTOs.Department;
 using EmpManagementAPI2.DTOs.Team;
 using EmpManagementAPI2.Interfaces;
 
@@ -52,5 +52,11 @@ public class DepartmentService : IDepartmentService
     {
         return await _departmentRepository
             .GetEmployeesByDepartmentAsync(departmentId);
+    }
+
+    public async Task<bool> DeleteDepartmentAsync(int id)
+    {
+        return await _departmentRepository
+            .DeleteDepartmentAsync(id);
     }
 }

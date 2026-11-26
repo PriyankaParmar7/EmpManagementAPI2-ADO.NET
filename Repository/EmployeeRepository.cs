@@ -514,6 +514,10 @@ public class EmployeeRepository : IEmployeeRepository
                 {
                     Id = Convert.ToInt32(reader["Id"]),
 
+                    Username =
+                        reader["Username"].ToString()
+                        ?? string.Empty,
+
                     Name =
                         reader["Name"].ToString()
                         ?? string.Empty,

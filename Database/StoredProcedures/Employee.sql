@@ -702,6 +702,7 @@ BEGIN
 
     SELECT
         e.Id,
+        u.Username,
         e.Name,
         e.Email,
         ISNULL(d.Name, '') AS Department,
@@ -710,6 +711,9 @@ BEGIN
         ISNULL(s.Name, '') AS Supervisor,
         e.IsActive
     FROM Employees e
+
+    INNER JOIN AppUsers u
+        ON u.Id = e.AppUserId
 
     LEFT JOIN Departments d
         ON d.Id = e.DepartmentId

@@ -1,4 +1,4 @@
-﻿using EmpManagementAPI2.DTOs.Department;
+using EmpManagementAPI2.DTOs.Department;
 using EmpManagementAPI2.DTOs.Team;
 using EmpManagementAPI2.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -119,5 +119,35 @@ public class DepartmentController : ControllerBase
      await _departmentService.GetEmployeesByDepartmentAsync(id);
 
         return Ok(employees);
+    }
+
+    // DELETE: api/Department/1
+    // Only Admin can delete a department
+    [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> DeleteDepartment(int id)
+    {
+        if (id <= 0)
+        {
+            return BadRequest("Department ID must be greater than zero.");
+        }
+
+        bool result = await _departmentService.DeleteDepartmentAsync(id);
+
+        if (!result)
+        {
+            DepartmentListDto? existingDepartment =
+                await _departmentService.GetDepartmentByIdAsync(id);
+
+            if (existingDepartment == null)
+            {
+                return NotFound("Department not found.");
+            }
+
+            return Conflict(
+                "Department cannot be deleted because teams or employees are assigned to it.");
+        }
+
+        return Ok("Department deleted successfully.");
     }
 }
